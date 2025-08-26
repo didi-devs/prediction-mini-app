@@ -4,6 +4,7 @@ import { usePredictionMarket, Prediction } from './hooks/usePredictionMarket';
 import { WalletConnect } from './components/WalletConnect';
 import { AIEventGenerator } from './components/AIEventGenerator';
 import { AutomationControlPanel } from './components/AutomationControlPanel';
+import { formatEther } from 'viem';
 import './App.css';
 
 function App() {
@@ -92,7 +93,7 @@ function App() {
     }
   };
 
-  const formatEther = (amount: string) => {
+  const formatEtherAmount = (amount: string) => {
     return parseFloat(amount).toFixed(4);
   };
 
@@ -255,9 +256,9 @@ function App() {
                 
                 <div className="prediction-details">
                   <div className="pool-info">
-                    <span>Total Pool: {formatEther(prediction.totalPool)} ETH</span>
-                    <span>Yes: {formatEther(prediction.yesStake)} ETH</span>
-                    <span>No: {formatEther(prediction.noStake)} ETH</span>
+                    <span>Total Pool: {formatEtherAmount(prediction.totalPool)} ETH</span>
+                    <span>Yes: {formatEtherAmount(prediction.yesStake)} ETH</span>
+                    <span>No: {formatEtherAmount(prediction.noStake)} ETH</span>
                   </div>
                   <div className="deadline-info">
                     <span>Deadline: {formatDate(prediction.deadline)}</span>

@@ -101,7 +101,6 @@ export const usePredictionMarket = () => {
 
       // Refresh predictions after bet
       await fetchPredictions();
-      return tx;
     } catch (err) {
       setError('Failed to place bet');
       console.error('Error placing bet:', err);
@@ -143,7 +142,6 @@ export const usePredictionMarket = () => {
 
       // Refresh predictions after claim
       await fetchPredictions();
-      return tx;
     } catch (err) {
       setError('Failed to claim winnings');
       console.error('Error claiming winnings:', err);
@@ -161,8 +159,8 @@ export const usePredictionMarket = () => {
       const stats = await contract.getContractStats();
       return {
         totalPredictions: stats.totalPredictions.toNumber(),
-        totalBuilderFees: ethers.utils.formatEther(stats.totalBuilderFeesAccumulated),
-        totalVolume: ethers.utils.formatEther(stats.totalVolumeProcessed),
+        totalBuilderFees: ethers.utils.formatEther(stats.totalBuilderFees),
+        totalVolume: ethers.utils.formatEther(stats.totalVolume),
       };
     } catch (err) {
       console.error('Error getting contract stats:', err);
