@@ -4,7 +4,6 @@ import { usePredictionMarket, Prediction } from './hooks/usePredictionMarket';
 import { WalletConnect } from './components/WalletConnect';
 import { AIEventGenerator } from './components/AIEventGenerator';
 import { AutomationControlPanel } from './components/AutomationControlPanel';
-import { formatEther } from 'viem';
 import './App.css';
 
 function App() {
@@ -276,7 +275,7 @@ function App() {
                       <span className="vote-icon">▲</span>
                       Yes
                     </button>
-                    <button 
+                    <button
                       className="vote-btn no-btn"
                       onClick={() => handleVote(prediction, 'no')}
                       disabled={loading}
