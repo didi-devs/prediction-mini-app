@@ -1,0 +1,26 @@
+{
+  "accountAssociation": {
+    "header": "your_farcaster_header_here",
+    "payload": "your_farcaster_payload_here",
+    "signature": "your_farcaster_signature_here"
+  },
+  "frame": {
+    "version": "1",
+    "name": "Prediction Market",
+    "subtitle": "AI-Powered Prediction Market on Base",
+    "description": "Create and bet on AI-generated predictions for football, crypto, DeFi, and Farcaster trends",
+    "screenshotUrls": [],
+    "iconUrl": "https://yourdomain.com/icon.png",
+    "splashImageUrl": "https://yourdomain.com/splash.png",
+    "splashBackgroundColor": "#000000",
+    "homeUrl": "https://yourdomain.com",
+    "webhookUrl": "https://yourdomain.com/api/webhook",
+    "primaryCategory": "Finance",
+    "tags": ["prediction-market", "ai", "base", "ethereum", "defi"],
+    "heroImageUrl": "https://yourdomain.com/hero.png",
+    "tagline": "Predict the future, earn rewards",
+    "ogTitle": "Prediction Market - AI-Powered Predictions on Base",
+    "ogDescription": "Create and bet on AI-generated predictions for football, crypto, DeFi, and Farcaster trends",
+    "ogImageUrl": "https://yourdomain.com/og-image.png"
+  }
+}

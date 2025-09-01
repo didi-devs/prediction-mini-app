@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@neynar/nodejs-sdk": "^3.34.0"
+  }
+}

@@ -156,7 +156,7 @@ export class AutomatedResolutionService {
       {
         name: 'API-Football',
         endpoint: `https://v3.football.api-sports.io/fixtures`,
-        apiKey: process.env.API_FOOTBALL_KEY
+        apiKey: process.env.RAPIDAPI_KEY || process.env.API_FOOTBALL_KEY
       }
     ];
 
@@ -166,7 +166,12 @@ export class AutomatedResolutionService {
     for (const source of sources) {
       try {
         const response = await axios.get(source.endpoint, {
-          headers: source.apiKey ? { 'X-Auth-Token': source.apiKey } : {},
+          headers: source.name === 'API-Football' 
+            ? { 
+                'x-rapidapi-key': source.apiKey,
+                'x-rapidapi-host': 'v3.football.api-sports.io'
+              }
+            : source.apiKey ? { 'X-Auth-Token': source.apiKey } : {},
           timeout: 10000
         });
         

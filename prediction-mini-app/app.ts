@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
 import marketRoutes from './src/routes/marketRoutes';
+import farcasterRoutes from './src/routes/farcasterRoutes';
 
 // Load environment variables
 dotenv.config();
@@ -25,6 +26,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/api', marketRoutes);
+app.use('/api/farcaster', farcasterRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {
@@ -39,7 +41,9 @@ app.get('/health', (req, res) => {
             'Automation Service',
             'Football API Integration',
             'Crypto Data Integration',
-            'DeFi Protocol Integration'
+            'DeFi Protocol Integration',
+            'Farcaster Integration',
+            'Neynar API Integration'
         ]
     });
 });
@@ -61,4 +65,5 @@ app.listen(PORT, () => {
     console.log(`🎯 API endpoints: http://localhost:${PORT}/api`);
     console.log(`🤖 AI Generation: http://localhost:${PORT}/api/ai/generate`);
     console.log(`⚙️  Automation: http://localhost:${PORT}/api/automation/status`);
+    console.log(`🟣 Farcaster: http://localhost:${PORT}/api/farcaster`);
 });
