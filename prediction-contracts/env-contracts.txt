@@ -1,0 +1,17 @@
+# Copy this to .env in the prediction-mini-app directory
+
+# Your private key (without 0x prefix) - REQUIRED for deployment
+PRIVATE_KEY=your_64_character_private_key_here
+
+# Base Sepolia RPC URL - REQUIRED for deployment
+BASE_SEPOLIA_RPC_URL=https://sepolia.base.org
+
+# BaseScan API key (optional, for contract verification)
+BASESCAN_API_KEY=your_basescan_api_key_here
+
+# Other settings are already configured with defaults
+BASE_RPC_URL=https://mainnet.base.org
+REPORT_GAS=true
+DEPLOYMENT_NETWORK=baseSepolia
+GAS_PRICE=1000000000
+GAS_LIMIT=5000000

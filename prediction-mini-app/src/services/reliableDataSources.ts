@@ -70,7 +70,7 @@ export class ReliableDataSources {
       {
         name: 'API-Football',
         endpoint: 'https://v3.football.api-sports.io',
-        apiKey: process.env.API_FOOTBALL_KEY,
+        apiKey: process.env.RAPIDAPI_KEY || process.env.API_FOOTBALL_KEY,
         reliability: 'high'
       },
       {
@@ -193,7 +193,10 @@ export class ReliableDataSources {
             
           case 'API-Football':
             const apiFootballResponse = await axios.get(`${source.endpoint}/fixtures`, {
-              headers: { 'x-rapidapi-key': source.apiKey },
+              headers: { 
+                'x-rapidapi-key': source.apiKey,
+                'x-rapidapi-host': 'v3.football.api-sports.io'
+              },
               params: {
                 league: '39', // Premier League
                 season: '2024',

@@ -38,7 +38,7 @@ npm run deploy:sepolia
 
 ### Verify Contract on BaseScan:
 ```bash
-npm run verify:sepolia <CONTRACT_ADDRESS>
+npm run verify:sepolia <CONTRACT_ADDRESS> 
 ```
 
 ## 📊 What You'll Get

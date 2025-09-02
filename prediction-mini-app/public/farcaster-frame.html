@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Market - Farcaster Frame</title>
+    
+    <!-- Farcaster Frame Meta Tags -->
+    <meta property="fc:frame" content="vNext" />
+    <meta property="fc:frame:image" content="https://yourdomain.com/frame-image.png" />
+    <meta property="fc:frame:button:1" content="🎯 Create Prediction" />
+    <meta property="fc:frame:button:2" content="📊 View Markets" />
+    <meta property="fc:frame:button:3" content="🔥 Trending Topics" />
+    <meta property="fc:frame:button:4" content="🏠 Home" />
+    <meta property="fc:frame:post_url" content="https://yourdomain.com/api/farcaster/frame" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Prediction Market - AI-Powered Predictions" />
+    <meta property="og:description" content="Create and bet on AI-generated predictions for football, crypto, DeFi, and Farcaster trends" />
+    <meta property="og:image" content="https://yourdomain.com/og-image.png" />
+    <meta property="og:url" content="https://yourdomain.com" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prediction Market - AI-Powered Predictions" />
+    <meta name="twitter:description" content="Create and bet on AI-generated predictions for football, crypto, DeFi, and Farcaster trends" />
+    <meta name="twitter:image" content="https://yourdomain.com/twitter-image.png" />
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .frame-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .frame-header {
+            margin-bottom: 30px;
+        }
+        
+        .frame-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .frame-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .frame-image {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .frame-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .frame-button {
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .frame-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+        
+        .frame-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .farcaster-info {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .farcaster-info h3 {
+            margin-top: 0;
+            color: #8b5cf6;
+        }
+        
+        .farcaster-info ul {
+            text-align: left;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .farcaster-info li {
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 600px) {
+            .frame-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .frame-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .frame-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="frame-container">
+        <div class="frame-header">
+            <h1>🎯 Prediction Market</h1>
+            <p>AI-Powered Predictions on Base</p>
+        </div>
+        
+        <div class="frame-image">
+            🚀 Create Predictions & Earn Rewards
+        </div>
+        
+        <div class="frame-stats">
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Active Predictions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Total Volume</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Users</div>
+            </div>
+        </div>
+        
+        <div class="farcaster-info">
+            <h3>🟣 Farcaster Integration</h3>
+            <ul>
+                <li>✅ Trending topics from Farcaster</li>
+                <li>✅ AI-generated predictions</li>
+                <li>✅ Real-time market data</li>
+                <li>✅ Base blockchain integration</li>
+            </ul>
+        </div>
+        
+        <div class="frame-buttons">
+            <button class="frame-button" onclick="handleFrameAction('create')">
+                🎯 Create Prediction
+            </button>
+            <button class="frame-button" onclick="handleFrameAction('markets')">
+                📊 View Markets
+            </button>
+            <button class="frame-button" onclick="handleFrameAction('topics')">
+                🔥 Trending Topics
+            </button>
+            <button class="frame-button" onclick="handleFrameAction('home')">
+                🏠 Home
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Handle frame button interactions
+        function handleFrameAction(action) {
+            switch(action) {
+                case 'create':
+                    window.open('https://yourdomain.com/create', '_blank');
+                    break;
+                case 'markets':
+                    window.open('https://yourdomain.com/markets', '_blank');
+                    break;
+                case 'topics':
+                    window.open('https://yourdomain.com/topics', '_blank');
+                    break;
+                case 'home':
+                    window.open('https://yourdomain.com', '_blank');
+                    break;
+            }
+        }
+        
+        // Listen for Farcaster frame messages
+        if (window.parent !== window) {
+            window.addEventListener('message', (event) => {
+                if (event.data && event.data.type === 'farcaster-frame') {
+                    console.log('Farcaster frame message:', event.data);
+                    // Handle frame interactions
+                }
+            });
+        }
+        
+        // Update stats with real data (placeholder)
+        function updateStats() {
+            // This would fetch real data from your API
+            console.log('Updating frame stats...');
+        }
+        
+        // Initialize frame
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+        });
+    </script>
+</body>
+</html>
+
+

@@ -6,15 +6,17 @@ async function main() {
   // Get the deployer account
   const [deployer] = await ethers.getSigners();
   console.log("📝 Deploying contracts with account:", deployer.address);
-  console.log("💰 Account balance:", (await deployer.getBalance()).toString());
+  const balance = await ethers.provider.getBalance(deployer.address);
+  console.log("💰 Account balance:", ethers.formatEther(balance), "ETH");
 
   // Deploy PredictionMarket contract
   console.log("\n📦 Deploying PredictionMarket contract...");
   const PredictionMarket = await ethers.getContractFactory("PredictionMarket");
   const predictionMarket = await PredictionMarket.deploy();
-  await predictionMarket.deployed();
+  await predictionMarket.waitForDeployment();
 
-  console.log("✅ PredictionMarket deployed to:", predictionMarket.address);
+  const contractAddress = await predictionMarket.getAddress();
+  console.log("✅ PredictionMarket deployed to:", contractAddress);
 
   // Verify deployment
   console.log("\n🔍 Verifying deployment...");
@@ -26,25 +28,25 @@ async function main() {
   const stats = await predictionMarket.getContractStats();
   console.log("\n📊 Initial contract stats:");
   console.log("   Total predictions:", stats.totalPredictions.toString());
-  console.log("   Total builder fees:", ethers.utils.formatEther(stats.totalBuilderFeesAccumulated), "ETH");
-  console.log("   Total volume:", ethers.utils.formatEther(stats.totalVolumeProcessed), "ETH");
+  console.log("   Total builder fees:", ethers.formatEther(stats.totalBuilderFeesAccumulated), "ETH");
+  console.log("   Total volume:", ethers.formatEther(stats.totalVolumeProcessed), "ETH");
 
   // Get contract constants
   console.log("\n⚙️ Contract constants:");
-  console.log("   Minimum bet:", ethers.utils.formatEther(await predictionMarket.MINIMUM_BET()), "ETH");
-  console.log("   Maximum bet:", ethers.utils.formatEther(await predictionMarket.MAXIMUM_BET()), "ETH");
-  console.log("   Flat fee:", ethers.utils.formatEther(await predictionMarket.FLAT_FEE()), "ETH");
+  console.log("   Minimum bet:", ethers.formatEther(await predictionMarket.MINIMUM_BET()), "ETH");
+  console.log("   Maximum bet:", ethers.formatEther(await predictionMarket.MAXIMUM_BET()), "ETH");
+  console.log("   Flat fee:", ethers.formatEther(await predictionMarket.FLAT_FEE()), "ETH");
   console.log("   Builder fee %:", (await predictionMarket.BUILDER_FEE_PERCENT()).toString(), "%");
 
   console.log("\n🎉 Deployment completed successfully!");
-  console.log("📋 Contract address:", predictionMarket.address);
+  console.log("📋 Contract address:", contractAddress);
   console.log("🌐 Network:", network.name);
   console.log("🔗 Block explorer:", getBlockExplorerUrl(network.name));
 
   // Save deployment info
   const deploymentInfo = {
     network: network.name,
-    contractAddress: predictionMarket.address,
+    contractAddress: contractAddress,
     deployer: deployer.address,
     timestamp: new Date().toISOString(),
     blockNumber: await ethers.provider.getBlockNumber(),
