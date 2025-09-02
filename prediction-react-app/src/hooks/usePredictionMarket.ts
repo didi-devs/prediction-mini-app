@@ -1,29 +1,27 @@
 import { useState, useEffect } from 'react';
-import { useAccount, useContract, useProvider, useSigner } from 'wagmi';
-import { ethers } from 'ethers';
-import PredictionMarketABI from '../PredictionMarketABI.json';
 
-export interface Prediction {
-  id: number;
-  title: string;
-  description: string;
-  category: string;
-  deadline: number;
-  totalPool: string;
-  yesStake: string;
-  noStake: string;
-  resolved: boolean;
-  outcome: boolean;
-  creator: string;
-}
-
-export interface UserStake {
-  yesStake: string;
-  noStake: string;
-  hasClaimed: boolean;
-}
-
+// Placeholder hook for UI development
 export const usePredictionMarket = () => {
+  const [isConnected, setIsConnected] = useState(false);
+  const [account, setAccount] = useState<string | null>(null);
+
+  const connectWallet = async () => {
+    console.log('Connecting wallet...');
+    // TODO: Implement actual wallet connection
+    setIsConnected(true);
+    setAccount('0x1234...5678');
+  };
+
+  const disconnectWallet = () => {
+    console.log('Disconnecting wallet...');
+    setIsConnected(false);
+    setAccount(null);
+  };
+
+  const placeBet = async (predictionId: string, isYes: boolean, amount: string) => {
+    console.log(`Placing bet: ${isYes ? 'Yes' : 'No'} on prediction ${predictionId} for ${amount} ETH`);
+    // TODO: Implement actual betting logic
+=======
   const [predictions, setPredictions] = useState<Prediction[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -168,23 +166,11 @@ export const usePredictionMarket = () => {
     }
   };
 
-  // Fetch predictions on mount and when contract changes
-  useEffect(() => {
-    if (contract) {
-      fetchPredictions();
-    }
-  }, [contract]);
-
   return {
-    predictions,
-    loading,
-    error,
-    placeBet,
-    getUserStake,
-    claimWinnings,
-    getContractStats,
-    fetchPredictions,
     isConnected,
-    address,
+    account,
+    connectWallet,
+    disconnectWallet,
+    placeBet
   };
 };

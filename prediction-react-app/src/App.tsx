@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { useMiniKit, useAddFrame, useOpenUrl, useClose, useViewProfile, useNotification } from '@coinbase/onchainkit/minikit';
-import { usePredictionMarket, Prediction } from './hooks/usePredictionMarket';
-import { WalletConnect } from './components/WalletConnect';
-import { AIEventGenerator } from './components/AIEventGenerator';
-import { AutomationControlPanel } from './components/AutomationControlPanel';
+import React from 'react';
+import WhispersUI from './components/WhispersUI';
 import './App.css';
 
 function App() {
+
+  return (
+    <div className="App">
+      <WhispersUI />
+=======
   const [activeFilter, setActiveFilter] = useState('ending-soon');
   const [betAmount, setBetAmount] = useState('0.001');
   const [selectedPrediction, setSelectedPrediction] = useState<Prediction | null>(null);
