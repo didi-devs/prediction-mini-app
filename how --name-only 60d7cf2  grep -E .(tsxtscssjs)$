@@ -1,0 +1,38 @@
+[33mcommit 60d7cf2974291ddb4f1d35a2cc5f1dd092aa5d4b[m
+Author: David Aguiyi <davidaguiyi9@gmail.com>
+Date:   Tue Sep 2 21:49:42 2025 +0100
+
+    Update build artifacts and remove unused components in the prediction market app. Updated buildInfo paths in multiple debug JSON files to reflect new build configurations. Removed several components including AIEventGenerator, AutomationControlPanel, and WalletConnect to streamline the application. Adjusted the App component to integrate WhispersUI and modified the Providers and usePredictionMarket hooks for simplified wallet connection handling.
+
+artifacts/@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol/AggregatorV3Interface.dbg.json
+artifacts/@openzeppelin/contracts/access/Ownable.sol/Ownable.dbg.json
+artifacts/@openzeppelin/contracts/security/Pausable.sol/Pausable.dbg.json
+artifacts/@openzeppelin/contracts/security/ReentrancyGuard.sol/ReentrancyGuard.dbg.json
+artifacts/@openzeppelin/contracts/utils/Context.sol/Context.dbg.json
+artifacts/@openzeppelin/contracts/utils/Counters.sol/Counters.dbg.json
+artifacts/@openzeppelin/contracts/utils/math/SafeMath.sol/SafeMath.dbg.json
+artifacts/build-info/4db5c37e2a4b87d772765957d7e52614.json
+artifacts/build-info/e3dc0ef3e80b5a7901c71014035a4c07.json
+artifacts/contracts/PredictionMarket.sol/PredictionMarket.dbg.json
+artifacts/contracts/PredictionMarket.sol/PredictionMarket.json
+cache/solidity-files-cache.json
+prediction-mini-app/.env
+prediction-react-app/.env
+prediction-react-app/src/App.tsx
+prediction-react-app/src/App.tsx.backup
+prediction-react-app/src/components/AIEventGenerator.tsx
+prediction-react-app/src/components/AutomationControlPanel.tsx
+prediction-react-app/src/components/INTEGRATION_GUIDE.md
+prediction-react-app/src/components/PredictionDetailModal.css
+prediction-react-app/src/components/PredictionDetailModal.tsx
+prediction-react-app/src/components/VotingAmountModal.css
+prediction-react-app/src/components/VotingAmountModal.tsx
+prediction-react-app/src/components/WalletConnect.tsx
+prediction-react-app/src/components/WalletConnectModal.css
+prediction-react-app/src/components/WalletConnectModal.tsx
+prediction-react-app/src/components/WhispersTest.tsx
+prediction-react-app/src/components/WhispersUI.css
+prediction-react-app/src/components/WhispersUI.tsx
+prediction-react-app/src/config/wagmi.ts
+prediction-react-app/src/hooks/usePredictionMarket.ts
+prediction-react-app/src/providers.tsx

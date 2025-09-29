@@ -10,6 +10,8 @@
     "dev": "ts-node-dev --respawn src/app.ts"
   },
   "dependencies": {
+    "@neynar/nodejs-sdk": "^3.34.0",
+    "@vercel/node": "^5.3.24",
     "axios": "^1.11.0",
     "body-parser": "^1.19.0",
     "cors": "^2.8.5",
