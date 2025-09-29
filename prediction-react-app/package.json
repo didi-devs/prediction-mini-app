@@ -4,21 +4,16 @@
   "private": true,
   "dependencies": {
     "@coinbase/onchainkit": "^0.38.18",
-    "@tanstack/react-query": "^5.84.1",
-    "@testing-library/dom": "^10.4.1",
+    "@tanstack/react-query": "^4.41.0",
     "@testing-library/jest-dom": "^6.6.4",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
     "@types/jest": "^27.5.2",
     "@types/node": "^16.18.126",
-    "@types/react": "^19.1.9",
-    "@types/react-dom": "^19.1.7",
-    "@types/react-router-dom": "^5.3.3",
-    "axios": "^1.6.0",
-    "ethers": "^5.7.2",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "react-router-dom": "^6.8.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-scripts": "5.0.1",
     "viem": "^1.21.4",
     "wagmi": "^1.4.13",
@@ -49,6 +44,6 @@
     ]
   },
   "devDependencies": {
-    "typescript": "^5.0.4"
+    "typescript": "^4.9.5"
   }
 }

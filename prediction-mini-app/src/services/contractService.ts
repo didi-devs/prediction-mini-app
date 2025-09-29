@@ -1,5 +1,5 @@
 import { ethers } from 'ethers';
-import PredictionMarketABI from '../PredictionMarketABI.json';
+import PredictionMarketABI from './PredictionMarketABI.json';
 
 export interface Prediction {
   id: number;
@@ -22,7 +22,7 @@ export interface ContractStats {
 }
 
 export class ContractService {
-  private provider: ethers.JsonRpcProvider;
+  private provider: ethers.providers.JsonRpcProvider;
   private contract: ethers.Contract;
   private signer: ethers.Wallet | null;
 
@@ -35,7 +35,7 @@ export class ContractService {
       throw new Error('CONTRACT_ADDRESS not set in environment variables');
     }
 
-    this.provider = new ethers.JsonRpcProvider(rpcUrl);
+    this.provider = new ethers.providers.JsonRpcProvider(rpcUrl);
     
     if (privateKey && privateKey !== 'your_private_key_for_admin_functions') {
       this.signer = new ethers.Wallet(privateKey, this.provider);
@@ -63,9 +63,9 @@ export class ContractService {
             description: prediction.description,
             category: prediction.category,
             deadline: Number(prediction.deadline),
-            totalPool: ethers.formatEther(prediction.totalPool),
-            yesStake: ethers.formatEther(prediction.yesStake),
-            noStake: ethers.formatEther(prediction.noStake),
+            totalPool: ethers.utils.formatEther(prediction.totalPool),
+            yesStake: ethers.utils.formatEther(prediction.yesStake),
+            noStake: ethers.utils.formatEther(prediction.noStake),
             resolved: prediction.resolved,
             outcome: prediction.outcome,
             creator: prediction.creator,
@@ -92,9 +92,9 @@ export class ContractService {
         description: prediction.description,
         category: prediction.category,
         deadline: Number(prediction.deadline),
-        totalPool: ethers.formatEther(prediction.totalPool),
-        yesStake: ethers.formatEther(prediction.yesStake),
-        noStake: ethers.formatEther(prediction.noStake),
+        totalPool: ethers.utils.formatEther(prediction.totalPool),
+        yesStake: ethers.utils.formatEther(prediction.yesStake),
+        noStake: ethers.utils.formatEther(prediction.noStake),
         resolved: prediction.resolved,
         outcome: prediction.outcome,
         creator: prediction.creator,
@@ -153,8 +153,8 @@ export class ContractService {
       const stats = await this.contract.getContractStats();
       return {
         totalPredictions: Number(stats.totalPredictions),
-        totalBuilderFees: ethers.formatEther(stats.totalBuilderFeesAccumulated),
-        totalVolume: ethers.formatEther(stats.totalVolumeProcessed),
+        totalBuilderFees: ethers.utils.formatEther(stats.totalBuilderFeesAccumulated),
+        totalVolume: ethers.utils.formatEther(stats.totalVolumeProcessed),
       };
     } catch (error) {
       console.error('Error fetching contract stats:', error);
@@ -167,8 +167,8 @@ export class ContractService {
     try {
       const stake = await this.contract.getUserStake(predictionId, userAddress);
       return {
-        yesStake: ethers.formatEther(stake.yesStake),
-        noStake: ethers.formatEther(stake.noStake),
+        yesStake: ethers.utils.formatEther(stake.yesStake),
+        noStake: ethers.utils.formatEther(stake.noStake),
         hasClaimed: stake.hasClaimed,
       };
     } catch (error) {
@@ -192,7 +192,7 @@ export class ContractService {
     }
 
     try {
-      const feeWei = ethers.parseEther(fee);
+      const feeWei = ethers.utils.parseEther(fee);
       const tx = await this.contract.configureOracle(
         category,
         oracleAddress,
