@@ -1,10 +1,23 @@
+// Backup of original App.tsx - commented out
+/*
 import React, { useState, useEffect } from 'react';
-import { useMiniKit, useAddFrame, useOpenUrl, useClose, useViewProfile, useNotification } from '@coinbase/onchainkit/minikit';
-import { usePredictionMarket, Prediction } from './hooks/usePredictionMarket';
-import { WalletConnect } from './components/WalletConnect';
-import { AIEventGenerator } from './components/AIEventGenerator';
-import { AutomationControlPanel } from './components/AutomationControlPanel';
 import './App.css';
+import { usePredictionMarket } from './hooks/usePredictionMarket';
+// Note: OnchainKit hooks will be implemented when the package is properly installed
+import WalletConnect from './components/WalletConnectModal';
+import AIEventGenerator from './components/AIEventGenerator';
+import AutomationControlPanel from './components/AutomationControlPanel';
+
+interface Prediction {
+  id: string;
+  title: string;
+  description: string;
+  totalPool: string;
+  yesStake: string;
+  noStake: string;
+  deadline: number;
+  resolved: boolean;
+}
 
 function App() {
   const [activeFilter, setActiveFilter] = useState('ending-soon');
@@ -25,13 +38,15 @@ function App() {
     address,
   } = usePredictionMarket();
 
-  // MiniKit hooks
-  const { setFrameReady, isFrameReady, context } = useMiniKit();
-  const addFrame = useAddFrame();
-  const openUrl = useOpenUrl();
-  const close = useClose();
-  const viewProfile = useViewProfile();
-  const sendNotification = useNotification();
+  // MiniKit hooks - placeholder implementations
+  const setFrameReady = () => console.log('Frame ready');
+  const isFrameReady = true;
+  const context = { client: { added: false } };
+  const addFrame = async () => ({ url: 'test', token: 'test' });
+  const openUrl = (url: string) => console.log('Opening URL:', url);
+  const close = () => console.log('Closing');
+  const viewProfile = () => console.log('Viewing profile');
+  const sendNotification = async (notification: any) => console.log('Sending notification:', notification);
 
   // Initialize frame when ready
   useEffect(() => {
@@ -92,7 +107,7 @@ function App() {
     }
   };
 
-  const formatEther = (amount: string) => {
+  const formatEtherAmount = (amount: string) => {
     return parseFloat(amount).toFixed(4);
   };
 
@@ -121,7 +136,7 @@ function App() {
           <span className="logo-text">Whispers</span>
         </div>
         <div className="header-controls">
-          <WalletConnect />
+          <WalletConnect isOpen={false} onClose={() => {}} />
           <div className="header-icons">
             <span className="header-icon">🔔</span>
             <span className="header-icon">⬜</span>
@@ -246,7 +261,7 @@ function App() {
 
         <div className="prediction-cards">
           {predictions.length > 0 ? (
-            predictions.map((prediction) => (
+            predictions.map((prediction: Prediction) => (
               <div key={prediction.id} className="prediction-card">
                 <div className="prediction-question">
                   <div className="prediction-icon">Ξ</div>
@@ -255,9 +270,9 @@ function App() {
                 
                 <div className="prediction-details">
                   <div className="pool-info">
-                    <span>Total Pool: {formatEther(prediction.totalPool)} ETH</span>
-                    <span>Yes: {formatEther(prediction.yesStake)} ETH</span>
-                    <span>No: {formatEther(prediction.noStake)} ETH</span>
+                    <span>Total Pool: {formatEtherAmount(prediction.totalPool)} ETH</span>
+                    <span>Yes: {formatEtherAmount(prediction.yesStake)} ETH</span>
+                    <span>No: {formatEtherAmount(prediction.noStake)} ETH</span>
                   </div>
                   <div className="deadline-info">
                     <span>Deadline: {formatDate(prediction.deadline)}</span>
@@ -275,7 +290,7 @@ function App() {
                       <span className="vote-icon">▲</span>
                       Yes
                     </button>
-                    <button 
+                    <button
                       className="vote-btn no-btn"
                       onClick={() => handleVote(prediction, 'no')}
                       disabled={loading}
@@ -368,3 +383,4 @@ function App() {
 }
 
 export default App;
+*/

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farcaster Mini App - Complete Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #000;
+        }
+        @media (max-width: 768px) {
+            .app-container {
+                max-width: 100%;
+                margin: 0;
+            }
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+            transition: width 0.3s ease;
+        }
+        .vote-btn:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        .wallet-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .wallet-modal-content {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+        }
+        .wallet-button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #333;
+            border-radius: 12px;
+            background: #2a2a2a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .wallet-button:hover {
+            border-color: #4a90e2;
+            background: #3a3a3a;
+        }
+        .wallet-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .wallet-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: #1a1a1a;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 8px;
+            border: 1px solid #333;
+            top: 100%;
+            margin-top: 5px;
+        }
+        .wallet-dropdown-content.show {
+            display: block;
+        }
+        .wallet-dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            border-bottom: 1px solid #333;
+        }
+        .wallet-dropdown-content a:hover {
+            background-color: #2a2a2a;
+        }
+        .wallet-dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        .farcaster-wallet {
+            background: linear-gradient(135deg, #8B5CF6, #A855F7);
+            border-color: #8B5CF6;
+        }
+        .farcaster-wallet:hover {
+            border-color: #A855F7;
+            background: linear-gradient(135deg, #A855F7, #C084FC);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="bg-black border-b border-gray-800">
+            <div class="flex justify-between items-center px-4 py-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🍃</span>
+                    <span class="text-xl font-bold">Whispers</span>
+                </div>
+                <div class="wallet-dropdown">
+                    <button id="walletButton" onclick="toggleWalletDropdown()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+                        <span id="walletText">Connect Wallet</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4" id="walletChevron"></i>
+                    </button>
+                    <div id="walletDropdown" class="wallet-dropdown-content">
+                        <a href="#" onclick="showBalance()">View Balance</a>
+                        <a href="#" onclick="disconnectWallet()">Disconnect</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="p-4">
+            <h2 class="text-2xl font-bold mb-4">Live Predictions</h2>
+            
+            <!-- Prediction Card 1 -->
+            <div class="bg-gray-900 text-white p-4 rounded-2xl shadow-md mb-4">
+                <div class="flex justify-between items-center text-sm text-gray-400 mb-2">
+                    <span class="flex items-center gap-1">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        115d 17h
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span id="participants1">39</span>
+                    </span>
+                </div>
+
+                <h3 class="text-lg font-semibold mb-2">AI Token market cap hits $500B by November 2025</h3>
+                <p class="text-gray-400 text-sm mb-2">Will the combined market cap of all AI-related tokens reach $500B by Nov 30, 2025?</p>
+                <p class="font-bold mb-2">Total Pool: $43.0K</p>
+
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-yellow-400">Yes <span id="yesPercent1">56</span>% <span class="text-gray-400">$24.0K</span></span>
+                    <span class="text-red-400">No <span id="noPercent1">44</span>% <span class="text-gray-400">$19.0K</span></span>
+                </div>
+
+                <div class="w-full h-2 bg-gray-700 rounded-lg my-2">
+                    <div class="progress-bar h-2 rounded-lg" id="progressBar1" style="width: 56%"></div>
+                </div>
+
+                <div class="flex gap-2 mt-3">
+                    <button class="vote-btn w-1/2 py-2 font-semibold text-white rounded-lg bg-yellow-500 hover:bg-yellow-600 transition-colors" onclick="handleVote('yes', 1)">
+                        Yes
+                    </button>
+                    <button class="vote-btn w-1/2 py-2 font-semibold text-white rounded-lg bg-red-500 hover:bg-red-600 transition-colors" onclick="handleVote('no', 1)">
+                        No
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prediction Card 2 -->
+            <div class="bg-gray-900 text-white p-4 rounded-2xl shadow-md mb-4">
+                <div class="flex justify-between items-center text-sm text-gray-400 mb-2">
+                    <span class="flex items-center gap-1">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        54d 17h
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span id="participants2">31</span>
+                    </span>
+                </div>
+
+                <h3 class="text-lg font-semibold mb-2">Meta launches VR crypto wallet</h3>
+                <p class="text-gray-400 text-sm mb-2">Will Meta announce an integrated cryptocurrency wallet for their VR platform by Sep 2025?</p>
+                <p class="font-bold mb-2">Total Pool: $38.0K</p>
+
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-yellow-400">Yes <span id="yesPercent2">44</span>% <span class="text-gray-400">$16.7K</span></span>
+                    <span class="text-red-400">No <span id="noPercent2">56</span>% <span class="text-gray-400">$21.3K</span></span>
+                </div>
+
+                <div class="w-full h-2 bg-gray-700 rounded-lg my-2">
+                    <div class="progress-bar h-2 rounded-lg" id="progressBar2" style="width: 44%"></div>
+                </div>
+
+                <div class="flex gap-2 mt-3">
+                    <button class="vote-btn w-1/2 py-2 font-semibold text-white rounded-lg bg-yellow-500 hover:bg-yellow-600 transition-colors" onclick="handleVote('yes', 2)">
+                        Yes
+                    </button>
+                    <button class="vote-btn w-1/2 py-2 font-semibold text-white rounded-lg bg-red-500 hover:bg-red-600 transition-colors" onclick="handleVote('no', 2)">
+                        No
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Connect Modal -->
+        <div id="walletModal" class="wallet-modal-overlay" style="display: none;">
+            <div class="wallet-modal-content">
+                <h1 class="text-2xl font-bold mb-6">Connect Your Wallet</h1>
+                <p class="text-gray-400 mb-6">Choose your preferred wallet to start making predictions</p>
+                
+                <!-- Wallet Options -->
+                <div class="space-y-3">
+                    <button class="wallet-button" onclick="connectWallet('MetaMask')">
+                        <span class="text-2xl">🦊</span>
+                        MetaMask
+                    </button>
+                    <button class="wallet-button" onclick="connectWallet('Coinbase')">
+                        <span class="text-2xl">C</span>
+                        Coinbase Wallet
+                    </button>
+                    <button class="wallet-button farcaster-wallet" onclick="connectWallet('Farcaster')">
+                        <span class="text-2xl">📱</span>
+                        Farcaster Wallet
+                    </button>
+                    <button class="wallet-button" onclick="connectWallet('WalletConnect')">
+                        <span class="text-2xl">W</span>
+                        WalletConnect
+                    </button>
+                </div>
+
+                <button onclick="hideWalletModal()" class="mt-6 text-gray-400 hover:text-white">
+                    ✕ Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Balance Modal -->
+        <div id="balanceModal" class="wallet-modal-overlay" style="display: none;">
+            <div class="wallet-modal-content">
+                <h3 class="text-xl font-bold mb-4">Wallet Balance</h3>
+                <div class="space-y-4">
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <p class="text-sm text-gray-400 mb-1">ETH Balance</p>
+                        <p class="text-2xl font-bold">2.45 ETH</p>
+                        <p class="text-sm text-gray-400">≈ $4,900</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <p class="text-sm text-gray-400 mb-1">USDC Balance</p>
+                        <p class="text-2xl font-bold">1,250 USDC</p>
+                        <p class="text-sm text-gray-400">≈ $1,250</p>
+                    </div>
+                </div>
+                <button onclick="hideBalanceModal()" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Global state
+        let isWalletConnected = false;
+        let walletAddress = '';
+        let currentVotes = {
+            1: { yes: 56, no: 44, participants: 39 },
+            2: { yes: 44, no: 56, participants: 31 }
+        };
+
+        function handleVote(vote, predictionId) {
+            if (!isWalletConnected) {
+                showWalletModal();
+                return;
+            }
+            
+            // Update vote counts
+            const current = currentVotes[predictionId];
+            if (vote === 'yes') {
+                current.yes += 1;
+                current.no = Math.max(0, current.no - 1);
+            } else {
+                current.no += 1;
+                current.yes = Math.max(0, current.yes - 1);
+            }
+            current.participants += 1;
+            
+            // Update UI
+            updateVoteDisplay(predictionId);
+            
+            // Show success message
+            alert(`Successfully voted ${vote.toUpperCase()}! Vote counts updated.`);
+        }
+
+        function updateVoteDisplay(predictionId) {
+            const votes = currentVotes[predictionId];
+            const total = votes.yes + votes.no;
+            const yesPercent = Math.round((votes.yes / total) * 100);
+            const noPercent = Math.round((votes.no / total) * 100);
+            
+            // Update percentages
+            document.getElementById(`yesPercent${predictionId}`).textContent = yesPercent;
+            document.getElementById(`noPercent${predictionId}`).textContent = noPercent;
+            
+            // Update progress bar
+            const progressBar = document.getElementById(`progressBar${predictionId}`);
+            progressBar.style.width = yesPercent + '%';
+            
+            // Update participants
+            document.getElementById(`participants${predictionId}`).textContent = votes.participants;
+            
+            // Animate progress bar
+            progressBar.style.width = '0%';
+            setTimeout(() => {
+                progressBar.style.width = yesPercent + '%';
+            }, 100);
+        }
+
+        function showWalletModal() {
+            document.getElementById('walletModal').style.display = 'flex';
+        }
+
+        function hideWalletModal() {
+            document.getElementById('walletModal').style.display = 'none';
+        }
+
+        function connectWallet(walletType) {
+            // Simulate wallet connection
+            isWalletConnected = true;
+            walletAddress = '0x1234...5678';
+            
+            // Update wallet button
+            const walletButton = document.getElementById('walletButton');
+            const walletText = document.getElementById('walletText');
+            const walletChevron = document.getElementById('walletChevron');
+            
+            walletText.textContent = walletAddress;
+            walletButton.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+            walletButton.classList.add('bg-green-600', 'hover:bg-green-700');
+            
+            // Hide modal
+            hideWalletModal();
+            
+            // Show success message
+            alert(`Successfully connected ${walletType} wallet!`);
+        }
+
+        function toggleWalletDropdown() {
+            const dropdown = document.getElementById('walletDropdown');
+            const chevron = document.getElementById('walletChevron');
+            
+            if (dropdown.classList.contains('show')) {
+                dropdown.classList.remove('show');
+                chevron.style.transform = 'rotate(0deg)';
+            } else {
+                dropdown.classList.add('show');
+                chevron.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function showBalance() {
+            document.getElementById('balanceModal').style.display = 'flex';
+            document.getElementById('walletDropdown').classList.remove('show');
+        }
+
+        function hideBalanceModal() {
+            document.getElementById('balanceModal').style.display = 'none';
+        }
+
+        function disconnectWallet() {
+            isWalletConnected = false;
+            walletAddress = '';
+            
+            // Reset wallet button
+            const walletButton = document.getElementById('walletButton');
+            const walletText = document.getElementById('walletText');
+            
+            walletText.textContent = 'Connect Wallet';
+            walletButton.classList.remove('bg-green-600', 'hover:bg-green-700');
+            walletButton.classList.add('bg-blue-600', 'hover:bg-blue-700');
+            
+            // Hide dropdown
+            document.getElementById('walletDropdown').classList.remove('show');
+            
+            alert('Wallet disconnected successfully!');
+        }
+
+        // Close dropdowns when clicking outside
+        window.onclick = function(event) {
+            const walletDropdown = document.getElementById('walletDropdown');
+            if (!event.target.matches('.wallet-dropdown button') && !event.target.matches('.wallet-dropdown-content')) {
+                walletDropdown.classList.remove('show');
+                document.getElementById('walletChevron').style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Close modals when clicking outside
+        document.getElementById('walletModal').addEventListener('click', function(e) {
+            if (e.target === this) hideWalletModal();
+        });
+
+        document.getElementById('balanceModal').addEventListener('click', function(e) {
+            if (e.target === this) hideBalanceModal();
+        });
+
+        // Animate progress bars on load
+        setTimeout(() => {
+            document.querySelectorAll('.progress-bar').forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

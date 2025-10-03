@@ -1,3 +1,8 @@
+// COMMENTED OUT - Card component not currently used
+
+// Export empty object to make this a module
+export {};
+/*
 import React from 'react';
 
 interface CardProps {
@@ -6,12 +11,10 @@ interface CardProps {
 }
 
 export const Card: React.FC<CardProps> = ({ children, className = '' }) => {
-  const baseClasses = 'bg-white rounded-lg border border-gray-200 shadow-sm';
-  const classes = `${baseClasses} ${className}`;
-
   return (
-    <div className={classes}>
+    <div className={`bg-white rounded-lg shadow-md p-6 ${className}`}>
       {children}
     </div>
   );
 };
+*/

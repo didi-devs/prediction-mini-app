@@ -1,28 +1,32 @@
+// COMMENTED OUT - Alert component not currently used
+
+// Export empty object to make this a module
+export {};
+/*
 import React from 'react';
 
 interface AlertProps {
   children: React.ReactNode;
-  variant?: 'default' | 'destructive';
+  type?: 'info' | 'success' | 'warning' | 'error';
   className?: string;
 }
 
 export const Alert: React.FC<AlertProps> = ({ 
   children, 
-  variant = 'default', 
+  type = 'info', 
   className = '' 
 }) => {
-  const baseClasses = 'p-4 rounded-md border';
-  
-  const variantClasses = {
-    default: 'bg-blue-50 border-blue-200 text-blue-800',
-    destructive: 'bg-red-50 border-red-200 text-red-800'
+  const typeClasses = {
+    info: 'bg-blue-50 border-blue-200 text-blue-800',
+    success: 'bg-green-50 border-green-200 text-green-800',
+    warning: 'bg-yellow-50 border-yellow-200 text-yellow-800',
+    error: 'bg-red-50 border-red-200 text-red-800'
   };
 
-  const classes = `${baseClasses} ${variantClasses[variant]} ${className}`;
-
   return (
-    <div className={classes}>
+    <div className={`px-4 py-3 border rounded-md ${typeClasses[type]} ${className}`}>
       {children}
     </div>
   );
 };
+*/

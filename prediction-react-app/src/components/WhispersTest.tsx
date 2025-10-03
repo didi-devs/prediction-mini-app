@@ -1,19 +1,18 @@
+// COMMENTED OUT - WhispersTest component not currently used
+
+// Export empty object to make this a module
+export {};
+/*
 import React from 'react';
-import WhispersUI from './WhispersUI';
 
 const WhispersTest: React.FC = () => {
   return (
-    <div style={{ 
-      background: '#000000', 
-      minHeight: '100vh',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'flex-start',
-      padding: '20px 0'
-    }}>
-      <WhispersUI />
+    <div className="whispers-test">
+      <h1>Whispers Test Component</h1>
+      <p>This is a test component that is currently commented out.</p>
     </div>
   );
 };
 
 export default WhispersTest;
+*/

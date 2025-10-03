@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whispers - Complete Navigation Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #000;
+        }
+        @media (max-width: 768px) {
+            .app-container {
+                max-width: 100%;
+                margin: 0;
+            }
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .wallet-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .wallet-modal-overlay.show {
+            display: flex;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+            transition: width 0.3s ease;
+        }
+        .farcaster-wallet {
+            background: linear-gradient(135deg, #8B5CF6, #A855F7);
+        }
+        .farcaster-wallet:hover {
+            background: linear-gradient(135deg, #A855F7, #C084FC);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Welcome Page -->
+        <div id="welcomePage" class="page active">
+            <div class="min-h-screen bg-black flex flex-col justify-center items-center px-6">
+                <!-- Logo -->
+                <div class="text-center mb-12">
+                    <div class="text-6xl mb-4">🍃</div>
+                    <h1 class="text-4xl font-bold text-white mb-2">Whispers</h1>
+                    <p class="text-gray-400 text-lg">Predict the future, win rewards</p>
+                </div>
+
+                <!-- Email Input Section -->
+                <div class="w-full max-w-sm mb-8">
+                    <div class="mb-4">
+                        <input
+                            type="email"
+                            id="emailInput"
+                            placeholder="Enter your email"
+                            class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
+                        />
+                    </div>
+                    <button
+                        onclick="enterWithEmail()"
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
+                    >
+                        Enter Whispers
+                    </button>
+                </div>
+
+                <!-- Separator -->
+                <div class="flex items-center w-full max-w-sm mb-8">
+                    <div class="flex-1 h-px bg-gray-600"></div>
+                    <span class="px-4 text-gray-400 text-sm">or</span>
+                    <div class="flex-1 h-px bg-gray-600"></div>
+                </div>
+
+                <!-- Wallet Options (Icons Only) -->
+                <div class="w-full max-w-sm">
+                    <p class="text-gray-400 text-sm text-center mb-4">Connect with wallet</p>
+                    <div class="grid grid-cols-3 gap-4">
+                        <button onclick="connectWallet('MetaMask')" class="flex flex-col items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors group">
+                            <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">🦊</div>
+                            <span class="text-xs text-gray-400">MetaMask</span>
+                        </button>
+                        
+                        <button onclick="connectWallet('Coinbase')" class="flex flex-col items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors group">
+                            <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">C</div>
+                            <span class="text-xs text-gray-400">Coinbase</span>
+                        </button>
+                        
+                        <button onclick="connectWallet('WalletConnect')" class="flex flex-col items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors group">
+                            <div class="text-3xl mb-2 group-hover:scale-110 transition-transform">W</div>
+                            <span class="text-xs text-gray-400">WalletConnect</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-12 text-center">
+                    <p class="text-gray-500 text-sm">By continuing, you agree to our Terms of Service</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voting Page -->
+        <div id="votingPage" class="page">
+            <!-- Header -->
+            <header class="bg-black border-b border-gray-800">
+                <div class="flex justify-between items-center px-4 py-3">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-2xl">🍃</span>
+                        <span class="text-xl font-bold">Whispers</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div id="walletStatus" class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                            <span class="text-gray-400 text-sm">Not Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="p-4">
+                <h2 class="text-2xl font-bold mb-4 text-white">Live Prediction</h2>
+                
+                <!-- Prediction Card -->
+                <div class="bg-gray-900 text-white p-4 rounded-2xl shadow-md mb-4">
+                    <div class="flex justify-between items-center text-sm text-gray-400 mb-2">
+                        <span class="flex items-center gap-1">
+                            <span>⏰</span>
+                            115d 17h
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <span>👥</span>
+                            <span id="participants">39</span> participants
+                        </span>
+                    </div>
+
+                    <h3 class="text-lg font-semibold mb-2 cursor-pointer hover:text-blue-400 transition-colors" onclick="goToPollDetail()">
+                        AI Token market cap hits $500B by November 2025
+                    </h3>
+                    <p class="text-gray-400 text-sm mb-2">
+                        Will the combined market cap of all AI-related tokens reach $500B by Nov 30, 2025?
+                    </p>
+                    <p class="font-bold mb-2">Total Pool: $43.0K</p>
+
+                    <div class="flex justify-between text-sm mb-2">
+                        <span class="text-yellow-400">Yes <span id="yesPercent">56</span>% <span class="text-gray-400">$24.0K</span></span>
+                        <span class="text-red-400">No <span id="noPercent">44</span>% <span class="text-gray-400">$19.0K</span></span>
+                    </div>
+
+                    <div class="w-full h-2 bg-gray-700 rounded-lg my-2">
+                        <div class="progress-bar h-2 rounded-lg" id="progressBar" style="width: 56%"></div>
+                    </div>
+
+                    <div class="flex gap-2 mt-3">
+                        <button onclick="handleVote('yes')" class="w-1/2 py-2 font-semibold text-white rounded-lg bg-green-500 hover:bg-green-600 transition-colors">
+                            YES
+                        </button>
+                        <button onclick="handleVote('no')" class="w-1/2 py-2 font-semibold text-white rounded-lg bg-red-500 hover:bg-red-600 transition-colors">
+                            NO
+                        </button>
+                    </div>
+                </div>
+
+                <!-- User Status -->
+                <div class="bg-gray-800 p-4 rounded-lg">
+                    <h3 class="text-white font-semibold mb-2">Your Status</h3>
+                    <div class="text-sm text-gray-400">
+                        <p id="userStatus">Guest user</p>
+                        <p id="walletStatusText" class="text-yellow-400">⚠ Connect wallet to vote</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Poll Detail Page -->
+        <div id="pollDetailPage" class="page">
+            <!-- Header -->
+            <header class="bg-black border-b border-gray-800">
+                <div class="flex justify-between items-center px-4 py-3">
+                    <div class="flex items-center space-x-2">
+                        <button onclick="goBackToVoting()" class="text-white hover:text-blue-400 transition-colors">
+                            ← Back
+                        </button>
+                        <span class="text-xl font-bold">Poll Details</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div id="detailWalletStatus" class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                            <span class="text-gray-400 text-sm">Not Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <div class="p-4">
+                <!-- Poll Question -->
+                <div class="bg-gray-900 text-white p-4 rounded-2xl shadow-md mb-4">
+                    <div class="flex justify-between items-center text-sm text-gray-400 mb-2">
+                        <span class="flex items-center gap-1">
+                            <span>⏰</span>
+                            115d 17h remaining
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <span>👥</span>
+                            <span id="detailParticipants">39</span> participants
+                        </span>
+                    </div>
+
+                    <h1 class="text-xl font-bold mb-2">AI Token market cap hits $500B by November 2025</h1>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Will the combined market cap of all AI-related tokens reach $500B by Nov 30, 2025?
+                    </p>
+                    
+                    <div class="bg-gray-800 p-3 rounded-lg">
+                        <p class="text-sm text-gray-300 mb-1">Total Pool</p>
+                        <p class="text-2xl font-bold">$43,000</p>
+                    </div>
+                </div>
+
+                <!-- Set Reminder Button -->
+                <div class="mb-4">
+                    <button id="reminderBtn" onclick="setReminder()" class="w-full py-3 px-4 rounded-lg font-semibold transition-colors bg-blue-600 hover:bg-blue-700 text-white">
+                        Set Reminder for Results
+                    </button>
+                </div>
+
+                <!-- Live Poll Results -->
+                <div class="bg-gray-900 text-white p-4 rounded-2xl shadow-md mb-4">
+                    <h3 class="text-lg font-semibold mb-3">Live Poll Results</h3>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-yellow-400">Yes: <span id="detailYesPercent">56</span>%</span>
+                                <span class="text-gray-400"><span id="detailYesVotes">56</span> votes</span>
+                            </div>
+                            <div class="w-full h-3 bg-gray-700 rounded-lg">
+                                <div class="h-3 bg-yellow-500 rounded-lg transition-all duration-300" id="detailYesBar" style="width: 56%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span class="text-red-400">No: <span id="detailNoPercent">44</span>%</span>
+                                <span class="text-gray-400"><span id="detailNoVotes">44</span> votes</span>
+                            </div>
+                            <div class="w-full h-3 bg-gray-700 rounded-lg">
+                                <div class="h-3 bg-red-500 rounded-lg transition-all duration-300" id="detailNoBar" style="width: 44%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Section -->
+                <div class="bg-gray-900 text-white p-4 rounded-2xl shadow-md mb-4">
+                    <h3 class="text-lg font-semibold mb-3">Want to share your take?</h3>
+                    <a href="https://farcaster.xyz" target="_blank" class="text-blue-400 hover:text-blue-300 underline">
+                        View comments on Farcaster →
+                    </a>
+                </div>
+
+                <!-- Vote Buttons -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button onclick="handleDetailVote('yes')" class="py-3 font-semibold text-white rounded-lg bg-green-500 hover:bg-green-600 transition-colors">
+                        YES
+                    </button>
+                    <button onclick="handleDetailVote('no')" class="py-3 font-semibold text-white rounded-lg bg-red-500 hover:bg-red-600 transition-colors">
+                        NO
+                    </button>
+                </div>
+
+                <!-- Poll Info -->
+                <div class="bg-gray-800 p-4 rounded-lg">
+                    <h3 class="text-white font-semibold mb-3">Poll Information</h3>
+                    <div class="space-y-2 text-sm text-gray-400">
+                        <div class="flex justify-between">
+                            <span>Poll ID:</span>
+                            <span>#1</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Created:</span>
+                            <span>Dec 15, 2024</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Deadline:</span>
+                            <span>Nov 30, 2025</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Status:</span>
+                            <span class="text-green-400">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Connect Modal -->
+        <div id="walletModal" class="wallet-modal-overlay">
+            <div class="bg-gray-900 rounded-2xl p-6 w-full max-w-sm">
+                <!-- Header -->
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-bold text-white">Connect Wallet</h2>
+                    <button onclick="hideWalletModal()" class="text-gray-400 hover:text-white text-2xl">✕</button>
+                </div>
+
+                <!-- Wallet Options -->
+                <div class="space-y-3">
+                    <button onclick="connectWalletFromModal('MetaMask')" class="w-full flex items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors">
+                        <div class="text-2xl mr-4">🦊</div>
+                        <div class="text-left">
+                            <div class="text-white font-medium">MetaMask</div>
+                            <div class="text-gray-400 text-sm">Connect using MetaMask</div>
+                        </div>
+                    </button>
+
+                    <button onclick="connectWalletFromModal('Coinbase')" class="w-full flex items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors">
+                        <div class="text-2xl mr-4">C</div>
+                        <div class="text-left">
+                            <div class="text-white font-medium">Coinbase Wallet</div>
+                            <div class="text-gray-400 text-sm">Connect using Coinbase</div>
+                        </div>
+                    </button>
+
+                    <button onclick="connectWalletFromModal('WalletConnect')" class="w-full flex items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors">
+                        <div class="text-2xl mr-4">W</div>
+                        <div class="text-left">
+                            <div class="text-white font-medium">WalletConnect</div>
+                            <div class="text-gray-400 text-sm">Connect using WalletConnect</div>
+                        </div>
+                    </button>
+
+                    <button onclick="connectWalletFromModal('Farcaster')" class="w-full flex items-center p-4 farcaster-wallet rounded-lg transition-colors">
+                        <div class="text-2xl mr-4">📱</div>
+                        <div class="text-left">
+                            <div class="text-white font-medium">Farcaster Wallet</div>
+                            <div class="text-purple-200 text-sm">Connect using Farcaster</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-6 text-center">
+                    <p class="text-gray-400 text-xs">By connecting a wallet, you agree to our Terms of Service</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let isWalletConnected = false;
+        let userEmail = null;
+        let voteCounts = { yes: 56, no: 44, participants: 39 };
+
+        // Navigation functions
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function enterWithEmail() {
+            const email = document.getElementById('emailInput').value.trim();
+            if (email) {
+                userEmail = email;
+                isWalletConnected = false;
+                showPage('votingPage');
+                updateUserStatus();
+            }
+        }
+
+        function connectWallet(walletType) {
+            isWalletConnected = true;
+            userEmail = null;
+            showPage('votingPage');
+            updateWalletStatus();
+            updateUserStatus();
+            alert(`Successfully connected ${walletType} wallet!`);
+        }
+
+        function goToPollDetail() {
+            showPage('pollDetailPage');
+            updateDetailWalletStatus();
+        }
+
+        function goBackToVoting() {
+            showPage('votingPage');
+        }
+
+        // Voting functions
+        function handleVote(vote) {
+            if (!isWalletConnected) {
+                showWalletModal();
+                return;
+            }
+
+            // Update vote counts
+            if (vote === 'yes') {
+                voteCounts.yes += 1;
+                voteCounts.no = Math.max(0, voteCounts.no - 1);
+            } else {
+                voteCounts.no += 1;
+                voteCounts.yes = Math.max(0, voteCounts.yes - 1);
+            }
+            voteCounts.participants += 1;
+
+            updateVoteDisplay();
+            alert(`Successfully voted ${vote.toUpperCase()}!`);
+        }
+
+        function handleDetailVote(vote) {
+            if (!isWalletConnected) {
+                showWalletModal();
+                return;
+            }
+
+            // Update vote counts
+            if (vote === 'yes') {
+                voteCounts.yes += 1;
+                voteCounts.no = Math.max(0, voteCounts.no - 1);
+            } else {
+                voteCounts.no += 1;
+                voteCounts.yes = Math.max(0, voteCounts.yes - 1);
+            }
+            voteCounts.participants += 1;
+
+            updateVoteDisplay();
+            updateDetailVoteDisplay();
+            alert(`Successfully voted ${vote.toUpperCase()}!`);
+        }
+
+        function updateVoteDisplay() {
+            const total = voteCounts.yes + voteCounts.no;
+            const yesPercent = Math.round((voteCounts.yes / total) * 100);
+            const noPercent = Math.round((voteCounts.no / total) * 100);
+
+            document.getElementById('yesPercent').textContent = yesPercent;
+            document.getElementById('noPercent').textContent = noPercent;
+            document.getElementById('participants').textContent = voteCounts.participants;
+
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = yesPercent + '%';
+        }
+
+        function updateDetailVoteDisplay() {
+            const total = voteCounts.yes + voteCounts.no;
+            const yesPercent = Math.round((voteCounts.yes / total) * 100);
+            const noPercent = Math.round((voteCounts.no / total) * 100);
+
+            document.getElementById('detailYesPercent').textContent = yesPercent;
+            document.getElementById('detailNoPercent').textContent = noPercent;
+            document.getElementById('detailYesVotes').textContent = voteCounts.yes;
+            document.getElementById('detailNoVotes').textContent = voteCounts.no;
+            document.getElementById('detailParticipants').textContent = voteCounts.participants;
+
+            document.getElementById('detailYesBar').style.width = yesPercent + '%';
+            document.getElementById('detailNoBar').style.width = noPercent + '%';
+        }
+
+        // Wallet modal functions
+        function showWalletModal() {
+            document.getElementById('walletModal').classList.add('show');
+        }
+
+        function hideWalletModal() {
+            document.getElementById('walletModal').classList.remove('show');
+        }
+
+        function connectWalletFromModal(walletType) {
+            isWalletConnected = true;
+            hideWalletModal();
+            updateWalletStatus();
+            updateDetailWalletStatus();
+            updateUserStatus();
+            alert(`Successfully connected ${walletType} wallet!`);
+        }
+
+        // Status update functions
+        function updateWalletStatus() {
+            const status = document.getElementById('walletStatus');
+            if (isWalletConnected) {
+                status.innerHTML = '<div class="w-2 h-2 bg-green-500 rounded-full"></div><span class="text-green-400 text-sm">Connected</span>';
+            } else {
+                status.innerHTML = '<div class="w-2 h-2 bg-gray-500 rounded-full"></div><span class="text-gray-400 text-sm">Not Connected</span>';
+            }
+        }
+
+        function updateDetailWalletStatus() {
+            const status = document.getElementById('detailWalletStatus');
+            if (isWalletConnected) {
+                status.innerHTML = '<div class="w-2 h-2 bg-green-500 rounded-full"></div><span class="text-green-400 text-sm">Connected</span>';
+            } else {
+                status.innerHTML = '<div class="w-2 h-2 bg-gray-500 rounded-full"></div><span class="text-gray-400 text-sm">Not Connected</span>';
+            }
+        }
+
+        function updateUserStatus() {
+            const userStatus = document.getElementById('userStatus');
+            const walletStatusText = document.getElementById('walletStatusText');
+            
+            if (userEmail) {
+                userStatus.textContent = `Logged in with: ${userEmail}`;
+            } else {
+                userStatus.textContent = 'Guest user';
+            }
+
+            if (isWalletConnected) {
+                walletStatusText.textContent = '✓ Wallet connected - You can vote!';
+                walletStatusText.className = 'text-green-400';
+            } else {
+                walletStatusText.textContent = '⚠ Connect wallet to vote';
+                walletStatusText.className = 'text-yellow-400';
+            }
+        }
+
+        // Reminder function
+        function setReminder() {
+            const btn = document.getElementById('reminderBtn');
+            btn.textContent = '✓ Reminder Set';
+            btn.className = 'w-full py-3 px-4 rounded-lg font-semibold transition-colors bg-green-600 text-white cursor-not-allowed';
+            btn.disabled = true;
+            alert("Reminder set! You'll be notified when results are available.");
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('walletModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideWalletModal();
+            }
+        });
+
+        // Initialize
+        updateUserStatus();
+    </script>
+</body>
+</html>

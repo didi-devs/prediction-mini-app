@@ -1,28 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import './WalletConnectModal.css';
+import React from "react";
 
 interface WalletConnectModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onConnect: (walletType: string) => void;
 }
 
 const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
   isOpen,
-  onClose
+  onClose,
+  onConnect,
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [email, setEmail] = useState('');
-
-  useEffect(() => {
-    if (isOpen) {
-      setIsVisible(true);
-      setIsAnimating(true);
-    } else {
-      setIsAnimating(false);
-      setTimeout(() => setIsVisible(false), 300);
-    }
-  }, [isOpen]);
+  if (!isOpen) return null;
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
@@ -30,113 +19,75 @@ const WalletConnectModal: React.FC<WalletConnectModalProps> = ({
     }
   };
 
-  const handleEmailContinue = () => {
-    console.log('Email continue clicked:', email);
-    // TODO: Implement email authentication
-  };
-
-  const handleMetaMaskConnect = () => {
-    console.log('MetaMask connect clicked');
-    // TODO: Implement MetaMask connection
-  };
-
-  const handleCoinbaseConnect = () => {
-    console.log('Coinbase Wallet connect clicked');
-    // TODO: Implement Coinbase Wallet connection
-  };
-
-  const handleWalletConnect = () => {
-    console.log('WalletConnect clicked');
-    // TODO: Implement WalletConnect
-  };
-
-  const handleTermsClick = () => {
-    console.log('Terms clicked');
-    // TODO: Open terms page
-  };
-
-  const handlePolicyClick = () => {
-    console.log('Policy clicked');
-    // TODO: Open policy page
-  };
-
-  if (!isVisible) return null;
-
   return (
-    <div className={`wallet-modal-overlay ${isAnimating ? 'animating' : ''}`}>
-      <div className="wallet-modal-backdrop" onClick={handleBackdropClick}></div>
-      <div className="wallet-modal-content">
+    <div
+      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      onClick={handleBackdropClick}
+    >
+      <div className="bg-gray-900 rounded-2xl p-6 w-full max-w-sm">
         {/* Header */}
-        <div className="wallet-header">
-          <h1 className="welcome-text">Welcome to whispers</h1>
-        </div>
-
-        {/* Email Input Section */}
-        <div className="email-section">
-          <div className="email-input-container">
-            <input
-              type="email"
-              className="email-input"
-              placeholder="Enter email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <button 
-              className="continue-button"
-              onClick={handleEmailContinue}
-              disabled={!email.trim()}
-            >
-              continue
-            </button>
-          </div>
-        </div>
-
-        {/* Separator */}
-        <div className="separator">
-          <div className="separator-line"></div>
-          <span className="separator-text">or</span>
-          <div className="separator-line"></div>
-        </div>
-
-        {/* Wallet Connection Options */}
-        <div className="wallet-options">
-          <button 
-            className="wallet-button metamask"
-            onClick={handleMetaMaskConnect}
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-xl font-bold text-white">Connect Wallet</h2>
+          <button
+            onClick={onClose}
+            className="text-gray-400 hover:text-white text-2xl"
           >
-            <div className="wallet-icon metamask-icon">
-              <span className="fox-icon">🦊</span>
+            ✕
+          </button>
+        </div>
+
+        {/* Wallet Options */}
+        <div className="space-y-3">
+          <button
+            onClick={() => onConnect("MetaMask")}
+            className="w-full flex items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors"
+          >
+            <div className="text-2xl mr-4">🦊</div>
+            <div className="text-left">
+              <div className="text-white font-medium">MetaMask</div>
+              <div className="text-gray-400 text-sm">Connect using MetaMask</div>
             </div>
           </button>
-          
-          <button 
-            className="wallet-button coinbase"
-            onClick={handleCoinbaseConnect}
+
+          <button
+            onClick={() => onConnect("Coinbase")}
+            className="w-full flex items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors"
           >
-            <div className="wallet-icon coinbase-icon">
-              <span className="coinbase-logo">C</span>
+            <div className="text-2xl mr-4">C</div>
+            <div className="text-left">
+              <div className="text-white font-medium">Coinbase Wallet</div>
+              <div className="text-gray-400 text-sm">Connect using Coinbase</div>
             </div>
           </button>
-          
-          <button 
-            className="wallet-button walletconnect"
-            onClick={handleWalletConnect}
+
+          <button
+            onClick={() => onConnect("WalletConnect")}
+            className="w-full flex items-center p-4 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors"
           >
-            <div className="wallet-icon walletconnect-icon">
-              <span className="walletconnect-logo">W</span>
+            <div className="text-2xl mr-4">W</div>
+            <div className="text-left">
+              <div className="text-white font-medium">WalletConnect</div>
+              <div className="text-gray-400 text-sm">Connect using WalletConnect</div>
+            </div>
+          </button>
+
+          <button
+            onClick={() => onConnect("Farcaster")}
+            className="w-full flex items-center p-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 rounded-lg transition-colors"
+          >
+            <div className="text-2xl mr-4">📱</div>
+            <div className="text-left">
+              <div className="text-white font-medium">Farcaster Wallet</div>
+              <div className="text-purple-200 text-sm">Connect using Farcaster</div>
             </div>
           </button>
         </div>
 
-        {/* Footer Links */}
-        <div className="footer-links">
-          <button className="footer-link" onClick={handleTermsClick}>
-            Terms
-          </button>
-          <span className="footer-separator">•</span>
-          <button className="footer-link" onClick={handlePolicyClick}>
-            Policy
-          </button>
+        {/* Footer */}
+        <div className="mt-6 text-center">
+          <p className="text-gray-400 text-xs">
+            By connecting a wallet, you agree to our Terms of Service
+          </p>
         </div>
       </div>
     </div>

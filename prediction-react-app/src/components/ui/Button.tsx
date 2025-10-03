@@ -1,3 +1,8 @@
+// COMMENTED OUT - Button component not currently used
+
+// Export empty object to make this a module
+export {};
+/*
 import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -27,3 +32,4 @@ export const Button: React.FC<ButtonProps> = ({
     </button>
   );
 };
+*/

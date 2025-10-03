@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Detail - Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #000;
+        }
+        @media (max-width: 768px) {
+            .app-container {
+                max-width: 100%;
+                margin: 0;
+            }
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+            transition: width 0.3s ease;
+        }
+        .vote-btn:hover {
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            width: 90%;
+            max-width: 350px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="bg-black border-b border-gray-800">
+            <div class="flex justify-between items-center px-4 py-3">
+                <div class="flex items-center space-x-2">
+                    <button onclick="goBack()" class="text-white">
+                        <i data-lucide="arrow-left" class="w-6 h-6"></i>
+                    </button>
+                    <span class="text-xl font-bold">Prediction Details</span>
+                </div>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                    Connect Wallet
+                </button>
+            </div>
+        </header>
+
+        <!-- Prediction Detail -->
+        <div class="p-4">
+            <!-- Prediction Header -->
+            <div class="bg-gray-900 rounded-2xl p-4 mb-4">
+                <div class="flex justify-between items-center text-sm text-gray-400 mb-2">
+                    <span class="flex items-center gap-1">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        115d 17h
+                    </span>
+                    <span class="flex items-center gap-1">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        39 participants
+                    </span>
+                </div>
+
+                <h1 class="text-xl font-bold mb-2">AI Token market cap hits $500B by November 2025</h1>
+                <p class="text-gray-400 text-sm mb-4">Will the combined market cap of all AI-related tokens reach $500B by Nov 30, 2025?</p>
+                
+                <div class="bg-gray-800 p-3 rounded-lg">
+                    <p class="text-sm text-gray-300 mb-1">Total Pool</p>
+                    <p class="text-2xl font-bold">$43,000</p>
+                </div>
+            </div>
+
+            <!-- Voting Stats -->
+            <div class="bg-gray-900 rounded-2xl p-4 mb-4">
+                <h3 class="font-semibold mb-3">Voting Distribution</h3>
+                
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-yellow-400">Yes: 56%</span>
+                            <span class="text-gray-400">$24,080</span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-700 rounded-lg">
+                            <div class="progress-bar h-3 rounded-lg" style="width: 56%"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-red-400">No: 44%</span>
+                            <span class="text-gray-400">$18,920</span>
+                        </div>
+                        <div class="w-full h-3 bg-gray-700 rounded-lg">
+                            <div class="bg-red-500 h-3 rounded-lg" style="width: 44%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your Stake -->
+            <div class="bg-gray-900 rounded-2xl p-4 mb-4">
+                <h3 class="font-semibold mb-3">Your Stake</h3>
+                <div class="text-center">
+                    <p class="text-gray-400 mb-2">You haven't voted yet</p>
+                    <button onclick="showVoteModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg">
+                        Place Your Vote
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vote Buttons -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <button onclick="showVoteModal('yes')" class="vote-btn py-3 font-semibold text-white rounded-lg bg-yellow-500 hover:bg-yellow-600 transition-colors">
+                    Vote Yes
+                </button>
+                <button onclick="showVoteModal('no')" class="vote-btn py-3 font-semibold text-white rounded-lg bg-red-500 hover:bg-red-600 transition-colors">
+                    Vote No
+                </button>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="bg-gray-900 rounded-2xl p-4">
+                <h3 class="font-semibold mb-3">Prediction Details</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Created:</span>
+                        <span>Dec 15, 2024</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Deadline:</span>
+                        <span>Nov 30, 2025</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Status:</span>
+                        <span class="text-green-400">Active</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-400">Creator:</span>
+                        <span>0x1234...5678</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vote Modal -->
+        <div id="voteModal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold">Place Your Vote</h3>
+                    <button onclick="hideVoteModal()" class="text-gray-400 hover:text-white text-xl">✕</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Vote Amount (ETH)</label>
+                        <input type="number" value="0.001" min="0.001" step="0.001" class="w-full p-3 bg-gray-800 border border-gray-600 rounded-lg text-white">
+                    </div>
+                    
+                    <div class="bg-gray-800 p-3 rounded-lg">
+                        <p class="text-sm text-gray-400 mb-1">Estimated Payout</p>
+                        <p class="text-lg font-bold" id="estimatedPayout">$0.00</p>
+                    </div>
+                    
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-medium">
+                        Confirm Vote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        function goBack() {
+            alert('Going back to predictions list');
+        }
+        
+        function showVoteModal(vote = null) {
+            document.getElementById('voteModal').style.display = 'flex';
+            if (vote) {
+                document.querySelector('.modal-content h3').textContent = `Vote ${vote.toUpperCase()}`;
+            }
+        }
+        
+        function hideVoteModal() {
+            document.getElementById('voteModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('voteModal').addEventListener('click', function(e) {
+            if (e.target === this) hideVoteModal();
+        });
+        
+        // Update estimated payout when amount changes
+        document.querySelector('input[type="number"]').addEventListener('input', function() {
+            const amount = parseFloat(this.value) || 0;
+            const estimatedPayout = amount * 2000; // Mock calculation
+            document.getElementById('estimatedPayout').textContent = `$${estimatedPayout.toFixed(2)}`;
+        });
+    </script>
+</body>
+</html>

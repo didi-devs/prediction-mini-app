@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "@neynar/nodejs-sdk": "^3.34.0"
+    "@neynar/nodejs-sdk": "^3.34.0",
+    "react-router-dom": "^7.9.3"
   }
 }

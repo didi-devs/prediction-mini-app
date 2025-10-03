@@ -1,28 +1,23 @@
+// COMMENTED OUT - Select component not currently used
+
+// Export empty object to make this a module
+export {};
+/*
 import React from 'react';
 
-interface SelectProps {
-  children: React.ReactNode;
-  value: string;
-  onValueChange: (value: string) => void;
-  className?: string;
+interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
+  options: { value: string; label: string }[];
 }
 
-export const Select: React.FC<SelectProps> = ({ 
-  children, 
-  value, 
-  onValueChange, 
-  className = '' 
-}) => {
-  const baseClasses = 'w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500';
-  const classes = `${baseClasses} ${className}`;
-
+export const Select: React.FC<SelectProps> = ({ options, className = '', ...props }) => {
   return (
-    <select 
-      value={value} 
-      onChange={(e) => onValueChange(e.target.value)}
-      className={classes}
-    >
-      {children}
+    <select className={`px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${className}`} {...props}>
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
     </select>
   );
 };
+*/

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .app-container {
+            max-width: 400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #000;
+        }
+        @media (max-width: 768px) {
+            .app-container {
+                max-width: 100%;
+                margin: 0;
+            }
+        }
+        .admin-panel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .admin-panel {
+            background: #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            width: 90%;
+            max-width: 350px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="bg-black border-b border-gray-800">
+            <div class="flex justify-between items-center px-4 py-3">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl">🍃</span>
+                    <span class="text-xl font-bold">Whispers</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="showAIPanel()" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded-lg text-sm">
+                        🤖 AI
+                    </button>
+                    <button onclick="showAutoPanel()" class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-lg text-sm">
+                        ⚙️ AUTO
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="p-4">
+            <h2 class="text-2xl font-bold mb-4">Admin Control Panel</h2>
+            <p class="text-gray-400 mb-6">Manage your prediction market</p>
+            
+            <div class="space-y-4">
+                <button onclick="showAIPanel()" class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 px-6 rounded-lg font-medium">
+                    🤖 AI Event Generator
+                </button>
+                <button onclick="showAutoPanel()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-medium">
+                    ⚙️ Automation Control
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Generator Panel -->
+        <div id="aiPanel" class="admin-panel-overlay" style="display: none;">
+            <div class="admin-panel">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">🤖 AI Question Generator</h3>
+                    <button onclick="hideAIPanel()" class="text-gray-400 hover:text-white text-xl">✕</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Generate Topic</label>
+                        <select class="w-full p-3 bg-gray-800 border border-gray-600 rounded-lg text-white">
+                            <option>Crypto & Blockchain</option>
+                            <option>AI & Technology</option>
+                            <option>Sports & Entertainment</option>
+                            <option>Politics & World Events</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Timeframe</label>
+                        <select class="w-full p-3 bg-gray-800 border border-gray-600 rounded-lg text-white">
+                            <option>1 week</option>
+                            <option>1 month</option>
+                            <option>3 months</option>
+                            <option>6 months</option>
+                            <option>1 year</option>
+                        </select>
+                    </div>
+                    
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-lg font-medium">
+                        Generate New Event
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Automation Panel -->
+        <div id="autoPanel" class="admin-panel-overlay" style="display: none;">
+            <div class="admin-panel">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">⚙️ Automation Control Panel</h3>
+                    <button onclick="hideAutoPanel()" class="text-gray-400 hover:text-white text-xl">✕</button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">Auto Resolution</h4>
+                        <p class="text-sm text-gray-400 mb-3">Automatically resolve predictions based on data sources</p>
+                        <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm">
+                            Start Automation
+                        </button>
+                    </div>
+                    
+                    <div class="bg-gray-800 p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">Data Sources</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="mr-2">
+                                <span class="text-sm">CoinGecko API</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="mr-2">
+                                <span class="text-sm">News APIs</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="mr-2">
+                                <span class="text-sm">Social Media</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showAIPanel() {
+            document.getElementById('aiPanel').style.display = 'flex';
+        }
+        
+        function hideAIPanel() {
+            document.getElementById('aiPanel').style.display = 'none';
+        }
+        
+        function showAutoPanel() {
+            document.getElementById('autoPanel').style.display = 'flex';
+        }
+        
+        function hideAutoPanel() {
+            document.getElementById('autoPanel').style.display = 'none';
+        }
+        
+        // Close modals when clicking outside
+        document.getElementById('aiPanel').addEventListener('click', function(e) {
+            if (e.target === this) hideAIPanel();
+        });
+        
+        document.getElementById('autoPanel').addEventListener('click', function(e) {
+            if (e.target === this) hideAutoPanel();
+        });
+    </script>
+</body>
+</html>
